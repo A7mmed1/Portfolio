@@ -1,8 +1,9 @@
-"""Build with python3 build.py [https://your-domain]."""
+"""Build with python3 build.py [--production]."""
 from pathlib import Path
 from urllib.parse import urlsplit
 import sys, json
 base=sys.argv[1].rstrip('/') if len(sys.argv)>1 else ''
+if base=='--production': base='https://ahmmedmohammed.ca'
 if base and (urlsplit(base).scheme!='https' or not urlsplit(base).hostname or urlsplit(base).path or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789-.:/' for c in base)):
     raise SystemExit('Expected a lowercase HTTPS origin')
 out=Path(__file__).parent/'public'
